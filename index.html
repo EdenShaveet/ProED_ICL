@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ICL for Pro-ED Content Detection</title>
+
+  <style>
+    :root { --maxw: 1100px; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 0; color: #0f172a; background: #f8fafc; }
+    header { background: white; border-bottom: 1px solid #e2e8f0; }
+    .header-inner { display: flex; align-items: center; gap: 0.8rem; justify-content: space-between; }
+    .header-logo { height: 136px; width: auto; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 1.2rem; }
+    h1 { font-size: 1.6rem; margin: 0.4rem 0; }
+    p.subtitle { margin: 0.2rem 0 0.8rem; color: #475569; }
+
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+    .footer { color: #64748b; font-size: 0.9rem; margin-top: 1rem; }
+    .status { display: inline-flex; align-items: center; gap: .5rem; }
+    .spinner {
+      width: 16px; height: 16px; border: 2px solid #cbd5e1; border-top-color: #0ea5e9;
+      border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .error { color: #b91c1c; background: #fee2e2; border: 1px solid #fecaca; padding: .6rem .8rem; border-radius: 10px; display: none; }
+    .controls { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-bottom: .6rem; }
+    .btn {
+      appearance: none; border: 1px solid #cbd5e1; background: white; padding: .5rem .7rem;
+      border-radius: 10px; cursor: pointer; font-size: .95rem;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn.active { background: #0ea5e9; color: white; border-color: #0ea5e9; }
+    .btn.active:hover { background: #0284c7; }
+    .notice { font-size: .12; color: #475569; }
+    .header { font-size: .12; color: #475569; font-weight: bold}
+    a { color: #0ea5e9; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="header-inner">
+        <div>
+          <h1>Leveraging In-Context Learning for Detection of Pro-Eating Disorder Content on TikTok</h1>
+              <p class="subtitle">Eden Shaveet, MS, Zefan Sramek, Ph.D., Yumi Hamamoto, Ph.D., Jing Du, Ph.D., Tanzeem Choudhury, Ph.D.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<main class="wrap">
+    <div class="card">
+        <h3 class="header">About</h3>
+        <span class="notice"> Pro-eating disorder ("pro-ED") content promotes, glorifies, or normalizes disordered 
+          eating behaviors [1-4] and usually violates short form (SFV) video platforms' terms of use [5]. However, this content 
+          often evades detection and continues to circulate. We posit in our recent <a href="https://onlinelibrary.wiley.com/doi/10.1002/eat.70220">spotlight paper</a> in the <a href="https://onlinelibrary.wiley.com/journal/1098108X">International Journal of Eating Disorders</a>
+          that pro-ED content detection is complicated on SFV platforms for two primary reasons [1]:
+
+          <ol>
+            <li><strong>Multimodality & Meaning:</strong> Detection, extraction, and moderation systems largely rely on text, 
+          but pro-ED SFV content is multimodal.</li>
+            <li><strong>Evolving Memetic Zeitgeist:</strong> Pro-ED messaging and in-group signaling conventions change rapidly 
+          over time.</li>
+          </ol>
+
+          We suggest this is further complicated by the fact that distinguishing explicitly pro-ED content 
+          (which glorifies and promotes disordered eating behaviors) from other ED-related content 
+          (like educational or recovery narratives) can be challenging as both kinds of posts utilize shared 
+          hashtags and terminology, requiring analyses that consider multiple modalities and annotation approaches 
+          to differentiate them [6].
+          <br>
+          <br>
+          We previously proposed the creation of <a href="https://onlinelibrary.wiley.com/doi/10.1002/eat.70220">Zeitgeist-Aware Multimodal (ZAM) datasets</a>, 
+          based on our initial work curating the <a href="https://edenshaveet.github.io/EDTT/">EDTT dataset</a>, a clinically-grounded and multimodal feature annotated 
+          dataset of pro-eating disorder short-form video content [7].
+          
+          This present work builds on these ideas by leveraging in-context learning (ICL), which orients language models to complete 
+          specific tasks using relevant instructions and examples, without re-training the underlying model [8]. 
+          Our findings suggest that ICL may support detection of nuanced pro-ED SFV content, including 
+          differentiation from other non-promotional ED-relevant posts.
+          <br>
+          <br>
+          For more information, refer to our <a href="sbm_2027.pdf">abstract</a>, which will be presented at the <a href="https://www.sbm.org/events/annual-meeting">48th Annual Meeting & Scientific Sessions of the Society of
+          Behavioral Medicine </a> and published in the 2027 SBM Annual Meeting Supplement</a> issue of <a href="https://academic.oup.com/abm">Annals of Behavioral Medicine</a>.
+          <br>
+          <br>
+        </span>
+    </div>
+  </main>
+
+  <main class="wrap">
+  <div class="card">
+    <h3 class="header">How to Cite</h3>
+    <p><strong>SBM Abstract</strong></p>
+    <span class="notice">
+      Shaveet, E., Sramek, Z., Hamamoto, Y., Du, J., &amp; Choudhury, T. (2027). <em>Leveraging In-Context Learning for Detection of Pro-Eating Disorder Content on TikTok</em>. In 2027 SBM Annual Meeting Abstracts Supplement. <em>Annals of Behavioral Medicine</em>
+    </span>
+
+  </div>
+</main>
+
+  <main class="wrap">
+    <div class="card">
+      <h3 class="header">What's Next?</h3>
+      <span class="notice">This abstract details one component of a larger multimodal pro-ED content detection research agenda. A preprint for a manuscript detailing concurrent and follow-up work will be available in January, 2027.</span>
+    </div>
+  </main>
+
+  <main class="wrap">
+    <div class="card">
+      <h3 class="header">References</h3>
+      <ol>
+            <li>Shaveet, E., Z. Sramek, Y. Hamamoto, et al. 2026. “ Toward Zeitgeist-Aware Multimodal (ZAM) Datasets of Pro-Eating Disorder Short-Form Videos.” International Journal of Eating Disorders 1–7. https://doi.org/10.1002/eat.70220</li>
+            <li>Borzekowski, D. L. G., S. Schenk, J. L. Wilson, and R. Peebles. 2010. “E-Ana and e-Mia: A Content Analysis of Pro–Eating Disorder Web Sites.” American Journal of Public Health 100, no. 8: 1526–1534. https://doi.org/10.2105/AJPH.2009.172700.</li>
+            <li>Custers, K. 2015. “The Urgent Matter of Online Pro-Eating Disorder Content and Children: Clinical Practice.” European Journal of Pediatrics 174, no. 4: 429–433. https://doi.org/10.1007/s00431-015-2487-7.</li>
+            <li>Dias, K. 2003. “The Ana Sanctuary: Women's Pro-Anorexia Narratives in Cyberspace.” Journal of International Women's Studies 4, no. 2: 31–45.</li>
+            <li>TikTok. 2026. "Policies and Engagement: Mental and Behavioral Health." https://www.tiktok.com/safety/en/policies-and-engagement/mental-behavioral-health.</li>
+            <li>Shaveet, E., [masked co-authors]. [Masked title for peer review]. </li>
+            <li>Shaveet, E., Viranda, T., & Choudhury, T. (2026). EDTT: A Clinically-Grounded and Multimodal Feature Annotated Dataset of Pro-Eating Disorder Content on TikTok. In 2026 SBM Annual Meeting Abstracts Supplement. Annals of Behavioral Medicine, 60(Supplement 1), kaag012.427. https://doi.org/10.1093/abm/kaag012.</li>
+            <li>Dong, Q., Li, L., Dai, D., et al. 2024. A Survey on In-context Learning. In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pages 1107–1128, Miami, Florida, USA. Association for Computational Linguistics.</li>
+          </ol>
+    </div>
+  </main>
+
+</body>
+</html>
